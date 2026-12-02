@@ -54,17 +54,38 @@ class Mimitchi:
         x=random.choice(faute) #marge de la faute si mimitchi se trompe
         reussite=random.randint(1,100) #decide si ca gagne
         if -100 < a-b < 100:
-            seuil,gain=80, 10 #seuil = % chance, gain = gain de bonheur
+            seuil,gain=70, 15 #seuil = % chance, gain = gain de bonheur
         elif -10000<a-b <10000: #plus le calcul est dur moins y'a de chance plus ca paie
-            seuil,gain=50,20
+            seuil,gain=40,30
         else:
-            seuil,gain=30,40
+            seuil,gain=20,50
         if reussite <= seuil:
             print(f"{a} - {b} = {a-b}pyon!")
             print(f"{self.nom} a trouvé la réponse !")
             self.bonheur=min(100,self.bonheur + gain)
         else:
             print(f"{a} - {b} = {a-b+x}pyon!")
+            print(f"{self.nom} s'est trompé!")
+            self.bonheur=max(0,self.bonheur - gain)
+        print("----------------------------------------")
+    
+    def multiplication(self,a,b):
+        print("--------------------Multiplication--------------------")
+        faute=[n for n in range(-5,6) if n!=0]
+        x=random.choice(faute) #marge de la faute si mimitchi se trompe
+        reussite=random.randint(1,100) #decide si ca gagne
+        if -100 < a*b < 100:
+            seuil,gain=70, 15 #seuil = % chance, gain = gain de bonheur
+        elif -10000<a*b <10000: #plus le calcul est dur moins y'a de chance plus ca paie
+            seuil,gain=30,40
+        else:
+            seuil,gain=20,70
+        if reussite <= seuil:
+            print(f"{a} x {b} = {a*b}pyon!")
+            print(f"{self.nom} a trouvé la réponse !")
+            self.bonheur=min(100,self.bonheur + gain)
+        else:
+            print(f"{a} x {b} = {a*b+a*x}pyon!")
             print(f"{self.nom} s'est trompé!")
             self.bonheur=max(0,self.bonheur - gain)
         print("----------------------------------------")
