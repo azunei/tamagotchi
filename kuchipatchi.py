@@ -123,11 +123,3 @@ class Kuchipatchi :
         except KeyboardInterrupt:
             print("\nArrêt de l'affichage.")
 
-if __name__ == "__main__":
-    kuchi = Kuchipatchi("Kuchi", "rose")
-    kuchi.energie = 5
-    kuchi.afficher_en_direct("energie", "Énergie")
-kuchi.afficher_en_direct("energie", "Énergie")
-kuchi.afficher_en_direct("faim", "Faim")
-kuchi.afficher_en_direct("bonheur", "Bonheur")
-kuchi.afficher_en_direct("vie", "Vie")

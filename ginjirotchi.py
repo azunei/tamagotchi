@@ -1,114 +1,97 @@
-import time
+class Ginjirotchi:
+    NOURRITURES = {"salade": 3, "pomme": 2, "matcha": 1, "grec": 20}
+    JEUX = ["jongle", "baignade", "sortie", "foot"]
 
-class ginjirotchi:
-    bouffe ={"salade": 3 ,
-             "pomme": 2,
-             "matcha": 1,
-             "grec":20,
-             }
     def __init__(self, nom):
+        """Crée un Ginjirotchi avec ses valeurs de départ (0 à 100)."""
         self.nom = nom
-        self.faim = 30 
-        self.joie=45
-        self.propreté=25
-        self.scizophrenie=5
-        self.poid=10
-        self.besoin=20
-    
-    
+        self.espece = "Ginjirotchi"
+        self.faim = 30
+        self.energie = 100
+        self.bonheur = 45
+        self.sante = 100
+        self.poids = 10
+        self.schizophrenie = 5
+        self.tours_sans_jouer = 0
 
-    def nourir(self):
-        nourriture=input("quelle nourriture le faire manger : salade,pomme,matcha ou grec:  ")
-        if nourriture in self.bouffe:
+    def nourrir(self):
+        """Fait manger un aliment : la faim baisse, trop manger fait grossir."""
+        if self.faim == 0:
+            print(f"{self.nom} n'a pas faim !")
+            return False
+        print("Nourritures :", ", ".join(self.NOURRITURES))
+        nourriture = input("Que donner à manger : ").strip().lower()
+        if nourriture not in self.NOURRITURES:
+            print(f"{nourriture} n'est pas dans la liste.")
+            return False
+        gain = self.NOURRITURES[nourriture]
+        if gain > self.faim:
+            self.poids += 5
+            print("Il a trop mangé : son poids augmente de 5 !")
+        self.faim = max(0, self.faim - gain)
+        print(f"{self.nom} mange : {nourriture}.")
+        return True
 
-            if self.faim + self.bouffe[nourriture] >50:
-                self.poid+=5
-                self.faim=50
-                print("le poid a augmenter de 5")
-            else:
-                self.faim+=self.bouffe[nourriture]
-                print(f"le niveau de faim est maintenant de {self.faim} /50")
-        else:
-            print(f"{nourriture}n'est pas dans la liste ")
+    def jouer(self):
+        """Fait jouer à un jeu : bonheur +10, énergie -10, schizophrénie -2."""
+        if self.energie < 10:
+            print(f"{self.nom} est trop fatigué pour jouer.")
+            return False
+        print("Jeux :", ", ".join(self.JEUX))
+        jeu = input("À quel jeu jouer : ").strip().lower()
+        if jeu not in self.JEUX:
+            print("Ce jeu n'est pas dans la liste.")
+            return False
+        self.bonheur = min(100, self.bonheur + 10)
+        self.energie -= 10
+        self.poids = max(1, self.poids - 1)
+        self.schizophrenie = max(0, self.schizophrenie - 10)
+        self.tours_sans_jouer = 0
+        print(f"{self.nom} joue à {jeu} (bonheur +10).")
+        return True
 
+    def dormir(self):
+        """Fait dormir : énergie +40, schizophrénie -3."""
+        if self.energie >= 90:
+            print(f"{self.nom} n'est pas fatigué.")
+            return False
+        self.energie = min(100, self.energie + 40)
+        self.schizophrenie = max(0, self.schizophrenie - 3)
+        print(f"{self.nom} dort (énergie +40).")
+        return True
 
-    def joue(self):
-        jeu=input("quelle jeu veut tu jouer:  jongle, baignade, sortie, foot:  ")
-        jeu_dispo=["jongle","baignade","sortie","foot"]
-        if jeu in jeu_dispo:
-            self.joie+=10
-            self.poid-=1
-            self.propreté-=5
-        else:
-            print("le jeux n'est pas dans la liste")
+    def soigner(self):
+        """Soigne : la santé remonte."""
+        if self.sante >= 100:
+            print(f"{self.nom} est en pleine forme.")
+            return False
+        self.sante = min(100, self.sante + 20)
+        print(f"{self.nom} est soigné (santé +20).")
+        return True
 
-    def toillette(self):
-        self.besoin-=10
-        print(f"{self.nom} est aller au toillette et son niveau d'aller au toillette est tomber a {self.besoin}")
+    def passer_tour(self):
+        """Fait évoluer les besoins à chaque tour."""
+        self.faim = min(100, self.faim + 5)
+        self.energie = max(0, self.energie - 3)
+        self.bonheur = max(0, self.bonheur - 3)
+        self.tours_sans_jouer += 1
+        if self.tours_sans_jouer >= 5:
+            self.schizophrenie = min(100, self.schizophrenie + 5)
+            print(f"{self.nom} s'ennuie, il devient bizarre...")
+        if self.faim >= 100:
+            self.sante = max(0, self.sante - 10)
+            print(f"{self.nom} meurt de faim !")
+        if self.schizophrenie >= 100:
+            self.sante = 0
+            print(f"{self.nom} est devenu trop fou et ne veut plus de vous.")
 
-    
-            
-
-    def temps(self):
-            dernier_ajout_schizo = time.monotonic()
-            dernier_ajout_faim = time.monotonic()
-            dernier_ajout_propreté = time.monotonic()
-            dernier_ajout_besoin = time.monotonic()
-            dernier_ajout_joie = time.monotonic()
-
-
-            while True:
-                maintenant = time.monotonic()
-
-                if maintenant - dernier_ajout_schizo >= 600:
-                    self.scizophrenie += 5
-                    dernier_ajout_schizo = maintenant
-                    
-                    if self.scizophrenie >= 50:
-                        print("Le Tamagotchi est devenu trop fou et ne veut plus de vous.")
-                        break
-
-                if maintenant - dernier_ajout_faim >= 60:
-                    self.faim -= 3
-                    dernier_ajout_faim = maintenant
-                    
-                    if self.faim <= 0:
-                        print("Le Tamagotchi est mort de faim.")
-                        break
-
-                if maintenant - dernier_ajout_propreté >= 60:
-                                    self.propreté -= 3
-                                    dernier_ajout_propreté = maintenant
-                                    
-                                    if self.propreté <= 0:
-                                        print("Le Tamagotchi est mort car il etait trop sal.")
-                                        break
-                
-                if maintenant - dernier_ajout_besoin >= 60:
-                                    self.besoin += 3
-                                    dernier_ajout_besoin = maintenant
-                                    
-                                    if self.besoin >= 50:
-                                        print("Le Tamagotchi a vraiment besoin d'aller au toilet.")
-                
-                if maintenant - dernier_ajout_joie >= 60:
-                                    self.joie -= 3
-                                    dernier_ajout_joie = maintenant
-                                    
-                                    if self.joie <= 0:
-                                        print("Le Tamagotchi s'ennuie enormement.")
-                
-        #            time.sleep(0.1)  # Soulage le processeur   
-
-    def stat(self):
-          print(f"le niveau de faim est de {self.faim}/50\n")
-          print(f"le niveau de propreté est de {self.propreté}/50\n")
-          print(f"le niveau de besoin est de {self.besoin}/50\n")
-          print(f"le niveau de joie est de {self.joie}/50\n")
-          print(f"le niveau de scizophrenie est de {self.scizophrenie}/50\n")
-          print(f"le poid de {self.nom}est de {self.poid}/50\n")
-            
-
-
-
-
+    def etat(self):
+        """Affiche les quatre caractéristiques, le poids et la schizophrénie."""
+        print("--------------------Etat--------------------")
+        print(f" Faim : {self.faim}")
+        print(f" Energie : {self.energie}")
+        print(f" Bonheur : {self.bonheur}")
+        print(f" Sante : {self.sante}")
+        print(f" Poids : {self.poids}")
+        print(f" Schizophrenie : {self.schizophrenie}")
+        print("----------------------------------------")
